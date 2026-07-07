@@ -1,0 +1,6 @@
+{
+  "name": "IELTS AI Study Assistant",
+  "description": "An AI-powered IELTS preparation companion helping students master Reading, Writing, Listening, and Speaking with personalized feedback and band score predictions.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

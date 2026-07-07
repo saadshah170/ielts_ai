@@ -1,0 +1,347 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.5);
+}
+
+/* Custom animations and glowing cards for premium UI */
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+  }
+}
+
+.glow-indigo {
+  animation: pulseGlow 4s infinite ease-in-out;
+}
+
+.glassmorphism {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glassmorphism-light {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 231, 235, 0.5);
+}
+
+/* Duolingo style button depth */
+.button-duo-primary {
+  transform: translateY(0);
+  transition: all 0.1s ease;
+  box-shadow: 0 4px 0 rgb(67, 56, 202);
+}
+.button-duo-primary:active {
+  transform: translateY(4px);
+  box-shadow: 0 0px 0 rgb(67, 56, 202);
+}
+
+.button-duo-success {
+  transform: translateY(0);
+  transition: all 0.1s ease;
+  box-shadow: 0 4px 0 rgb(21, 128, 61);
+}
+.button-duo-success:active {
+  transform: translateY(4px);
+  box-shadow: 0 0px 0 rgb(21, 128, 61);
+}
+
+/* --- PROFESSIONAL POLISH LIGHT THEME SYSTEM --- */
+.professional-polish {
+  --theme-bg-body: #F1F5F9;
+  --theme-bg-panel: #F8FAFC;
+  --theme-bg-card: #FFFFFF;
+  --theme-border: #E2E8F0;
+  --theme-border-accent: #CBD5E1;
+  --theme-text-primary: #0F172A;
+  --theme-text-secondary: #334155;
+  --theme-text-tertiary: #64748B;
+  --theme-primary: #4F46E5;
+}
+
+/* 1. Containers and Module Pages */
+.professional-polish,
+.professional-polish .bg-slate-950,
+.professional-polish .bg-slate-900,
+.professional-polish .bg-slate-950\/90,
+.professional-polish .bg-slate-900\/90 {
+  background-color: var(--theme-bg-body) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+/* Inner view scrolls or module wrappers */
+.professional-polish [class*="bg-slate-950"],
+.professional-polish [class*="bg-slate-900"] {
+  background-color: var(--theme-bg-body) !important;
+}
+
+/* 2. White Cards & Subcards */
+.professional-polish .bg-slate-900,
+.professional-polish .bg-slate-800,
+.professional-polish .bg-slate-850,
+.professional-polish .bg-slate-800\/80,
+.professional-polish .bg-slate-900\/60,
+.professional-polish .bg-slate-800\/60,
+.professional-polish .bg-slate-900\/40,
+.professional-polish [class*="bg-slate-900"],
+.professional-polish [class*="bg-slate-800"],
+.professional-polish .glassmorphism {
+  background-color: var(--theme-bg-card) !important;
+  border-color: var(--theme-border) !important;
+  color: var(--theme-text-primary) !important;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px 0 rgba(0, 0, 0, 0.03) !important;
+  background-image: none !important;
+}
+
+/* Sub-panels and inner sections */
+.professional-polish .bg-slate-850,
+.professional-polish .bg-slate-950\/60,
+.professional-polish .bg-slate-950\/40 {
+  background-color: var(--theme-bg-panel) !important;
+}
+
+/* 3. Inputs, Selects, and Form controls */
+.professional-polish input,
+.professional-polish select,
+.professional-polish textarea {
+  background-color: var(--theme-bg-panel) !important;
+  border: 1px solid var(--theme-border) !important;
+  color: var(--theme-text-primary) !important;
+}
+.professional-polish input:focus,
+.professional-polish select:focus,
+.professional-polish textarea:focus {
+  border-color: var(--theme-primary) !important;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1) !important;
+}
+.professional-polish input::placeholder,
+.professional-polish textarea::placeholder {
+  color: var(--theme-text-tertiary) !important;
+}
+
+/* 4. Borders */
+.professional-polish *,
+.professional-polish .border-slate-800,
+.professional-polish .border-slate-700,
+.professional-polish .border-slate-800\/60,
+.professional-polish .border-slate-800\/80,
+.professional-polish .border-slate-850,
+.professional-polish .border-slate-900 {
+  border-color: var(--theme-border);
+}
+.professional-polish .border-b,
+.professional-polish .border-t,
+.professional-polish .border-l,
+.professional-polish .border-r,
+.professional-polish .border {
+  border-color: var(--theme-border) !important;
+}
+
+/* 5. Typography and Text Overrides */
+.professional-polish h1,
+.professional-polish h2,
+.professional-polish h3,
+.professional-polish h4,
+.professional-polish h5,
+.professional-polish h6,
+.professional-polish .text-white,
+.professional-polish .text-slate-100 {
+  color: var(--theme-text-primary) !important;
+}
+
+.professional-polish p,
+.professional-polish span,
+.professional-polish label,
+.professional-polish .text-slate-200,
+.professional-polish .text-slate-300 {
+  color: var(--theme-text-secondary) !important;
+}
+
+.professional-polish .text-slate-400,
+.professional-polish .text-slate-500 {
+  color: var(--theme-text-tertiary) !important;
+}
+
+/* 6. Preservation of colored accents and active states */
+/* Ensure buttons and badges with solid bg keep text white */
+.professional-polish button.bg-indigo-600,
+.professional-polish button.bg-indigo-700,
+.professional-polish button.bg-indigo-500,
+.professional-polish button.bg-purple-600,
+.professional-polish button.bg-emerald-600,
+.professional-polish button.bg-rose-600,
+.professional-polish button.bg-red-500,
+.professional-polish button.bg-red-600,
+.professional-polish button.bg-slate-900,
+.professional-polish .bg-indigo-600 *,
+.professional-polish .bg-indigo-500 *,
+.professional-polish .bg-emerald-600 *,
+.professional-polish .bg-purple-600 *,
+.professional-polish .bg-rose-600 *,
+.professional-polish .bg-red-500 *,
+.professional-polish .bg-gradient-to-r.from-indigo-600 *,
+.professional-polish .bg-gradient-to-tr.from-indigo-600 * {
+  color: #FFFFFF !important;
+}
+
+/* Today's goal card gradient override (matches target band gradient) */
+.professional-polish .from-indigo-900\/40,
+.professional-polish .bg-gradient-to-r.from-indigo-900\/40 {
+  background-image: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.15) !important;
+  border: none !important;
+}
+.professional-polish .from-indigo-900\/40 *,
+.professional-polish .bg-gradient-to-r.from-indigo-900\/40 * {
+  color: #FFFFFF !important;
+}
+.professional-polish .from-indigo-900\/40 .text-indigo-400 {
+  color: #EEF2FF !important;
+}
+
+/* 7. Beautiful Badge and Accent background overlays */
+.professional-polish .bg-amber-500\/10 {
+  background-color: #FFF7ED !important;
+  color: #EA580C !important;
+  border-color: #FED7AA !important;
+}
+.professional-polish .bg-amber-500\/10 * {
+  color: #EA580C !important;
+}
+
+.professional-polish .bg-indigo-500\/10,
+.professional-polish .bg-indigo-600\/10 {
+  background-color: #EEF2FF !important;
+  color: #4F46E5 !important;
+  border-color: #C7D2FE !important;
+}
+.professional-polish .bg-indigo-500\/10 *,
+.professional-polish .bg-indigo-600\/10 * {
+  color: #4F46E5 !important;
+}
+
+.professional-polish .bg-emerald-500\/10,
+.professional-polish .bg-emerald-600\/10 {
+  background-color: #ECFDF5 !important;
+  color: #059669 !important;
+  border-color: #A7F3D0 !important;
+}
+.professional-polish .bg-emerald-500\/10 *,
+.professional-polish .bg-emerald-600\/10 * {
+  color: #059669 !important;
+}
+
+.professional-polish .bg-purple-500\/10 {
+  background-color: #F5F3FF !important;
+  color: #7C3AED !important;
+  border-color: #DDD6FE !important;
+}
+.professional-polish .bg-purple-500\/10 * {
+  color: #7C3AED !important;
+}
+
+.professional-polish .bg-pink-500\/10 {
+  background-color: #FDF2F8 !important;
+  color: #DB2777 !important;
+  border-color: #FBCFE8 !important;
+}
+.professional-polish .bg-pink-500\/10 * {
+  color: #DB2777 !important;
+}
+
+.professional-polish .bg-teal-500\/10 {
+  background-color: #F0FDFA !important;
+  color: #0D9488 !important;
+  border-color: #99F6E4 !important;
+}
+.professional-polish .bg-teal-500\/10 * {
+  color: #0D9488 !important;
+}
+
+.professional-polish .bg-rose-500\/10,
+.professional-polish .bg-rose-500\/15 {
+  background-color: #FFF1F2 !important;
+  color: #E11D48 !important;
+  border-color: #FECDD3 !important;
+}
+.professional-polish .bg-rose-500\/10 *,
+.professional-polish .bg-rose-500\/15 * {
+  color: #E11D48 !important;
+}
+
+.professional-polish .bg-sky-500\/10 {
+  background-color: #F0F9FF !important;
+  color: #0284C7 !important;
+  border-color: #BAE6FD !important;
+}
+.professional-polish .bg-sky-500\/10 * {
+  color: #0284C7 !important;
+}
+
+/* 8. Dashboard module selection cards */
+.professional-polish .from-indigo-500\/10.to-indigo-500\/5,
+.professional-polish .from-purple-500\/10.to-purple-500\/5,
+.professional-polish .from-emerald-500\/10.to-emerald-500\/5,
+.professional-polish .from-amber-500\/10.to-amber-500\/5,
+.professional-polish .from-pink-500\/10.to-pink-500\/5,
+.professional-polish .from-teal-500\/10.to-teal-500\/5,
+.professional-polish .from-rose-500\/10.to-rose-500\/5,
+.professional-polish .from-sky-500\/10.to-sky-500\/5 {
+  background-image: none !important;
+  background-color: var(--theme-bg-card) !important;
+  border: 1px solid var(--theme-border) !important;
+}
+
+.professional-polish .from-indigo-500\/10.to-indigo-500\/5:hover,
+.professional-polish .from-purple-500\/10.to-purple-500\/5:hover,
+.professional-polish .from-emerald-500\/10.to-emerald-500\/5:hover,
+.professional-polish .from-amber-500\/10.to-amber-500\/5:hover,
+.professional-polish .from-pink-500\/10.to-pink-500\/5:hover,
+.professional-polish .from-teal-500\/10.to-teal-500\/5:hover,
+.professional-polish .from-rose-500\/10.to-rose-500\/5:hover,
+.professional-polish .from-sky-500\/10.to-sky-500\/5:hover {
+  border-color: var(--theme-primary) !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.05) !important;
+}
+
+.professional-polish .from-indigo-500\/10.to-indigo-500\/5 svg { color: #4F46E5 !important; }
+.professional-polish .from-purple-500\/10.to-purple-500\/5 svg { color: #7C3AED !important; }
+.professional-polish .from-emerald-500\/10.to-emerald-500\/5 svg { color: #10B981 !important; }
+.professional-polish .from-amber-500\/10.to-amber-500\/5 svg { color: #F59E0B !important; }
+.professional-polish .from-pink-500\/10.to-pink-500\/5 svg { color: #EC4899 !important; }
+.professional-polish .from-teal-500\/10.to-teal-500\/5 svg { color: #14B8A6 !important; }
+.professional-polish .from-rose-500\/10.to-rose-500\/5 svg { color: #F43F5E !important; }
+.professional-polish .from-sky-500\/10.to-sky-500\/5 svg { color: #0EA5E9 !important; }
+
+/* 9. Scrollbar styles for light mode */
+.professional-polish ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.2);
+}
+.professional-polish ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.4);
+}
+

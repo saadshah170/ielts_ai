@@ -1,0 +1,70 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Student preparation details, target scores, and streaks",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "targetBand": { "type": "number" },
+        "preferredLanguage": { "type": "string" },
+        "studyGoalHours": { "type": "number" },
+        "dailyStreak": { "type": "number" },
+        "totalStudyMinutes": { "type": "number" },
+        "unlockedAchievements": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "isDarkMode": { "type": "boolean" },
+        "avatarUrl": { "type": "string" }
+      },
+      "required": ["id", "name", "email", "targetBand", "preferredLanguage", "studyGoalHours", "dailyStreak", "totalStudyMinutes", "unlockedAchievements"]
+    },
+    "StudySession": {
+      "title": "Study Session Log",
+      "description": "Records representing a specific practice test or module completed by the user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "module": { "type": "string", "enum": ["reading", "writing", "speaking", "listening", "general"] },
+        "date": { "type": "string", "format": "date-time" },
+        "bandScore": { "type": "number" },
+        "topicTitle": { "type": "string" },
+        "durationMinutes": { "type": "number" }
+      },
+      "required": ["id", "userId", "module", "date", "bandScore", "topicTitle"]
+    },
+    "VocabularyWord": {
+      "title": "Saved Vocabulary Word",
+      "description": "Words saved by the user during practice with definition and academic example",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "word": { "type": "string" },
+        "definition": { "type": "string" },
+        "synonym": { "type": "string" },
+        "example": { "type": "string" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "word", "definition", "savedAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Individual learner accounts tracked by authenticated userId"
+    },
+    "users/{userId}/sessions/{sessionId}": {
+      "schema": "StudySession",
+      "description": "Track history and scoring analytics for specific module tests"
+    },
+    "users/{userId}/vocabulary/{wordId}": {
+      "schema": "VocabularyWord",
+      "description": "Track customized list of words saved by each learner"
+    }
+  }
+}
